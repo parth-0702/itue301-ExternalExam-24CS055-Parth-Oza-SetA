@@ -1,13 +1,34 @@
 # SwiftParcel Courier Booking & Tracking System
 
-ITUE301 Advanced Web Development Frameworks · Set A · Roll number 24CS055
+ITUE301 Advanced Web Development Frameworks, Set A, roll number 24CS055
 
-This first version starts a React page and an Express server.
+SwiftParcel's Express API uses MongoDB for customer accounts, hubs and parcels. A React scaffold is available in the frontend folder.
 
-## Run locally
+## Run the backend
 
-1. Use Node.js 22.12 or newer.
-2. In the `backend` folder, run `npm ci` and then `npm start`. Open `http://127.0.0.1:3000` to see the API startup message.
-3. In a second terminal, open the `frontend` folder, run `npm ci` and then `npm run dev`. Open the URL printed by Vite to see the SwiftParcel page.
+1. Use Node.js 22.12 or newer and start MongoDB.
+2. Open PowerShell in the backend folder and run npm.cmd ci.
+3. Copy .env.example to .env. Set MONGO_URI for your MongoDB database and enter a private JWT_SECRET. Keep .env out of Git.
+4. Run npm.cmd run seed to add starter hubs, then npm.cmd start to start Express.
+5. Open http://localhost:3000/api/v1/hubs to confirm the API can read the database.
 
-The `.env.example` files list the settings for the frontend and backend. Keep any local `.env` files private.
+## API
+
+All routes use the /api/v1 prefix. Protected calls use a Bearer token from POST /auth/login.
+
+| Method and path | Purpose |
+| --- | --- |
+| POST /auth/register | Register a customer. |
+| POST /auth/login | Sign in and issue a one-hour JWT. |
+| GET /hubs | List hubs with a 60-second cache. |
+| PATCH /hubs/:id | Let an agent toggle a hub and clear the cache. |
+| POST /parcels | Book a parcel, calculate the charge and start a simulated notification. |
+| GET /parcels/my | List the customer's own parcels. |
+| PATCH /parcels/:id/cancel | Let the owner cancel a booked parcel. |
+| PATCH /parcels/:id/status | Let an agent advance the parcel by one status. |
+
+To test agent routes, register a separate account, set its role to agent in the Customer collection, then sign in again.
+
+## Run the frontend scaffold
+
+Open a second PowerShell window in frontend. Run npm.cmd ci and npm.cmd run dev, then open the Local URL Vite prints.
