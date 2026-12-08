@@ -2,7 +2,7 @@
 
 ITUE301 Advanced Web Development Frameworks, Set A, roll number 24CS055
 
-SwiftParcel's Express API uses MongoDB for customer accounts, hubs and parcels. A React scaffold is available in the frontend folder.
+SwiftParcel's Express API uses MongoDB for customer accounts, hubs and parcels. The React app lets customers book and track parcels and loads the agent panel on demand.
 
 ## Run the backend
 
@@ -29,6 +29,11 @@ All routes use the /api/v1 prefix. Protected calls use a Bearer token from POST 
 
 To test agent routes, register a separate account, set its role to agent in the Customer collection, then sign in again.
 
-## Run the frontend scaffold
+## Run the frontend
 
-Open a second PowerShell window in frontend. Run npm.cmd ci and npm.cmd run dev, then open the Local URL Vite prints.
+1. Start MongoDB and the backend first. Open a second PowerShell window in the frontend folder.
+2. Run `npm.cmd ci`, then `Copy-Item .env.example .env` for a fresh setup. Update `VITE_API_URL` in the frontend `.env` if the backend uses a different port.
+3. Run `npm.cmd run dev` and open the local URL Vite prints.
+4. Register or sign in as a customer. Book a parcel, open **My parcels**, change the status filter, and cancel a booked parcel. Sign in using an agent account to open the agent panel.
+
+Run `npm.cmd run build` in frontend to build for production. The output includes a separate AgentPanel JavaScript chunk.
